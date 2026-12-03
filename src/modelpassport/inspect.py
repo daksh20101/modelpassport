@@ -26,7 +26,7 @@ SERIALIZATION_BY_EXTENSION = {
     **{ext: "pickle" for ext in PICKLE_EXTENSIONS},
 }
 CONFIG_FILES = {"config.json", "adapter_config.json", "generation_config.json"}
-TOKENIZER_HINTS = ("tokenizer", "vocab", "merges", "special_tokens_map", "spiece")
+TOKENIZER_HINTS = ("tokenizer", "vocab", "merges", "special_tokens_map", "spiece", "chat_template", "added_tokens")
 SKIP_DIRS = {".git", "__pycache__", ".cache", ".ipynb_checkpoints"}
 MAX_SAFETENSORS_HEADER = 100 * 1024 * 1024  # 100 MB; real headers are far smaller
 
@@ -108,6 +108,23 @@ class ModelInspection:
             return True
         return bool(self.manifest and self.manifest.method in DERIVATIVE_METHODS)
 
+    @property
+    def metrics(self) -> list[dict[str, Any]]:
+        """Every evaluation metric once. The manifest wins; the model card only fills gaps."""
+        rows: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        if self.manifest:
+            evaluation = self.manifest.evaluation
+            for name, value in self.manifest.metrics.items():
+                rows.append({"type": str(name), "value": value, "dataset": evaluation.get("dataset"),
+                             "split": evaluation.get("split"), "source": "manifest"})
+                seen.add(str(name).lower())
+        for metric in self.card.metrics:
+            if metric["type"].lower() not in seen:
+                rows.append({**metric, "source": "model card"})
+                seen.add(metric["type"].lower())
+        return rows
+    
     @property
     def version(self) -> str | None:
         return self.manifest.version if self.manifest else None

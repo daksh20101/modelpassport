@@ -138,20 +138,13 @@ def build_bom(inspection: ModelInspection, policy_result: PolicyResult) -> dict[
         model_parameters["datasets"] = dataset_refs
 
     metrics = []
-    if m.manifest:
-        split = m.manifest.evaluation.get("split")
-        for name, value in m.manifest.metrics.items():
-            entry = {"type": str(name), "value": str(value)}
-            if split:
-                entry["slice"] = str(split)
-            metrics.append(entry)
-    for metric in m.card.metrics:
+    for metric in m.metrics:
         entry = {"type": str(metric["type"]), "value": str(metric["value"])}
         slice_ = metric.get("split") or metric.get("dataset")
         if slice_:
             entry["slice"] = str(slice_)
         metrics.append(entry)
-
+    
     model_card: dict[str, Any] = {}
     if model_parameters:
         model_card["modelParameters"] = model_parameters
@@ -178,6 +171,8 @@ def build_bom(inspection: ModelInspection, policy_result: PolicyResult) -> dict[
             props.append(_prop("training:method", m.manifest.method))
         if m.manifest.hyperparameters:
             props.append(_prop("training:hyperparameters", m.manifest.hyperparameters))
+        if m.manifest.environment:
+            props.append(_prop("training:environment", m.manifest.environment))    
         if m.manifest.created_by:
             props.append(_prop("training:created_by", str(m.manifest.created_by)))
         if m.manifest.created_at:

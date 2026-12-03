@@ -51,6 +51,9 @@ def render_markdown(m: ModelInspection, result: PolicyResult) -> str:
         if m.manifest.teacher_model:
             t = m.manifest.teacher_model
             lines.append(f"| Teacher model | {_cell(t.id)} ({_cell(t.license)}) | manifest |")
+        if m.manifest.environment:
+            env = ", ".join(f"{k}={v}" for k, v in m.manifest.environment.items())
+            lines.append(f"| Training environment | {_cell(env)} | manifest |")
         lines.append(f"| Created by | {_cell(m.manifest.created_by)} | manifest |")
         lines.append(f"| Created at | {_cell(m.manifest.created_at)} | manifest |")
     lines.append("")
@@ -82,14 +85,7 @@ def render_markdown(m: ModelInspection, result: PolicyResult) -> str:
     lines.append("")
 
     # ---- evaluation ----
-    metric_rows = []
-    if m.manifest:
-        split = m.manifest.evaluation.get("split")
-        dataset = m.manifest.evaluation.get("dataset")
-        for k, v in m.manifest.metrics.items():
-            metric_rows.append((k, v, dataset, split, "manifest"))
-    for metric in m.card.metrics:
-        metric_rows.append((metric["type"], metric["value"], metric.get("dataset"), metric.get("split"), "model card"))
+    metric_rows = [(x["type"], x["value"], x.get("dataset"), x.get("split"), x["source"]) for x in m.metrics]
     lines.append("## Evaluation")
     lines.append("")
     if metric_rows:

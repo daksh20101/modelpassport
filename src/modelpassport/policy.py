@@ -179,8 +179,7 @@ def rule_dataset_licenses_allowed(m: ModelInspection, p: Policy) -> tuple[str, s
 
 
 def rule_evaluation_present(m: ModelInspection, p: Policy) -> tuple[str, str]:
-    count = len(m.manifest.metrics) if m.manifest else 0
-    count += len(m.card.metrics)
+    count = len(m.metrics)
     if count:
         return "pass", f"{count} evaluation metric(s) recorded"
     return "fail", "no evaluation metrics in the manifest or model card"
