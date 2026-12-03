@@ -109,6 +109,23 @@ class ModelInspection:
         return bool(self.manifest and self.manifest.method in DERIVATIVE_METHODS)
 
     @property
+    def metrics(self) -> list[dict[str, Any]]:
+        """Every evaluation metric once. The manifest wins; the model card only fills gaps."""
+        rows: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        if self.manifest:
+            evaluation = self.manifest.evaluation
+            for name, value in self.manifest.metrics.items():
+                rows.append({"type": str(name), "value": value, "dataset": evaluation.get("dataset"),
+                             "split": evaluation.get("split"), "source": "manifest"})
+                seen.add(str(name).lower())
+        for metric in self.card.metrics:
+            if metric["type"].lower() not in seen:
+                rows.append({**metric, "source": "model card"})
+                seen.add(metric["type"].lower())
+        return rows
+    
+    @property
     def version(self) -> str | None:
         return self.manifest.version if self.manifest else None
 

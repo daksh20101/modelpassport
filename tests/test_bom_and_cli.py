@@ -73,3 +73,23 @@ def test_cli_warnings_can_block(adapter_dir: Path, tmp_path: Path):
 
 def test_cli_exits_two_for_missing_folder(tmp_path: Path):
     assert main(["scan", str(tmp_path / "nope")]) == 2
+
+def test_metrics_are_not_double_counted(adapter_dir: Path):
+    readme = adapter_dir / "README.md"
+    readme.write_text(readme.read_text().replace(
+        "language: [en]\n",
+        "language: [en]\n"
+        "model-index:\n"
+        "  - name: banking77\n"
+        "    results:\n"
+        "      - dataset: {name: PolyAI/banking77, split: test}\n"
+        "        metrics:\n"
+        "          - {type: accuracy, value: 0.912}\n"
+        "          - {type: macro_f1, value: 0.905}\n"
+        "          - {type: latency_ms, value: 12}\n",
+    ))
+    m = inspect_folder(adapter_dir)
+    assert [x["type"] for x in m.metrics] == ["accuracy", "macro_f1", "latency_ms"]
+    assert m.metrics[2]["source"] == "model card"
+    metrics = _bom(adapter_dir)["metadata"]["component"]["modelCard"]["quantitativeAnalysis"]["performanceMetrics"]
+    assert len(metrics) == 3
