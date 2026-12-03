@@ -59,3 +59,8 @@ def test_header_reader_rejects_short_files(tmp_path: Path):
 def test_not_a_folder_raises(tmp_path: Path):
     with pytest.raises(NotADirectoryError):
         inspect_folder(tmp_path / "missing")
+
+def test_chat_template_is_a_tokenizer_file(adapter_dir: Path):
+    (adapter_dir / "chat_template.jinja").write_text("{{ messages }}")
+    kinds = {f.path: f.kind for f in inspect_folder(adapter_dir).files}
+    assert kinds["chat_template.jinja"] == "tokenizer"

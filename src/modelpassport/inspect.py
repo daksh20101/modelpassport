@@ -26,7 +26,7 @@ SERIALIZATION_BY_EXTENSION = {
     **{ext: "pickle" for ext in PICKLE_EXTENSIONS},
 }
 CONFIG_FILES = {"config.json", "adapter_config.json", "generation_config.json"}
-TOKENIZER_HINTS = ("tokenizer", "vocab", "merges", "special_tokens_map", "spiece")
+TOKENIZER_HINTS = ("tokenizer", "vocab", "merges", "special_tokens_map", "spiece", "chat_template", "added_tokens")
 SKIP_DIRS = {".git", "__pycache__", ".cache", ".ipynb_checkpoints"}
 MAX_SAFETENSORS_HEADER = 100 * 1024 * 1024  # 100 MB; real headers are far smaller
 
