@@ -1,0 +1,41 @@
+{
+  "schema": "modelpassport/training-manifest@0.1",
+  "model_name": "banking77-qwen2.5-0.5b-lora",
+  "version": "0.1.0",
+  "license": "apache-2.0",
+  "method": "lora",
+  "base_model": {
+    "id": "Qwen/Qwen2.5-0.5B",
+    "revision": "<commit sha of the base model you trained from>",
+    "license": "apache-2.0"
+  },
+  "teacher_model": null,
+  "datasets": [
+    {
+      "id": "PolyAI/banking77",
+      "license": "cc-by-4.0",
+      "split": "train",
+      "rows": 9002,
+      "revision": "<commit sha of the dataset>"
+    }
+  ],
+  "hyperparameters": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "learning_rate": 0.0002,
+    "epochs": 3,
+    "batch_size": 32,
+    "max_length": 64
+  },
+  "evaluation": {
+    "dataset": "PolyAI/banking77",
+    "split": "test",
+    "metrics": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0
+    }
+  },
+  "created_at": "2026-12-03T10:00:00Z",
+  "created_by": "you@example.com"
+}

@@ -1,0 +1,26 @@
+# Default modelpassport policy.
+# Copy this file, edit it, and pass it with `--policy my_policy.yaml`.
+version: 1
+
+# Licenses (lowercase, Hugging Face / SPDX style) your organization accepts
+# for the model itself, its base/teacher models, and its training data.
+allowed_licenses:
+  - apache-2.0
+  - mit
+  - bsd-2-clause
+  - bsd-3-clause
+  - cc-by-4.0
+  - cc-by-sa-4.0
+  - cc0-1.0
+
+# Severity per rule: error (blocks), warning (reported, does not block), off.
+rules:
+  safe_serialization: error         # no pickle-based weight files
+  model_card: warning               # README.md model card exists
+  license_declared: error           # the model declares its own license
+  license_allowed: error            # ...and it is on the allowed list
+  base_model_declared: error        # derived models name their base model
+  base_model_consistent: error      # all sources agree on the base model
+  upstream_licenses_allowed: error  # base and teacher model licenses are allowed
+  dataset_licenses_allowed: error   # training data licenses are allowed
+  evaluation_present: warning       # evaluation metrics are recorded

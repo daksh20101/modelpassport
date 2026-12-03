@@ -1,0 +1,18 @@
+# A stricter policy: everything blocks, and only permissive licenses are allowed.
+# Use: modelpassport scan my-model --policy examples/policy.strict.yaml
+version: 1
+allowed_licenses:
+  - apache-2.0
+  - mit
+  - bsd-3-clause
+  - cc-by-4.0
+rules:
+  safe_serialization: error
+  model_card: error
+  license_declared: error
+  license_allowed: error
+  base_model_declared: error
+  base_model_consistent: error
+  upstream_licenses_allowed: error
+  dataset_licenses_allowed: error
+  evaluation_present: error

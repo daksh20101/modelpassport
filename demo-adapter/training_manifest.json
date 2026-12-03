@@ -1,0 +1,34 @@
+{
+  "schema": "modelpassport/training-manifest@0.1",
+  "model_name": "demo-adapter",
+  "version": "0.1.0",
+  "license": "apache-2.0",
+  "method": "lora",
+  "base_model": {
+    "id": "Qwen/Qwen2.5-0.5B",
+    "revision": "demo-revision",
+    "license": "apache-2.0"
+  },
+  "datasets": [
+    {
+      "id": "PolyAI/banking77",
+      "license": "cc-by-4.0",
+      "split": "train",
+      "rows": 9002
+    }
+  ],
+  "hyperparameters": {
+    "r": 16,
+    "lora_alpha": 32,
+    "learning_rate": 0.0002,
+    "epochs": 3
+  },
+  "evaluation": {
+    "dataset": "PolyAI/banking77",
+    "split": "test",
+    "metrics": {
+      "accuracy": 0.91
+    }
+  },
+  "created_by": "demo"
+}
