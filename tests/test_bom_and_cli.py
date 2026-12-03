@@ -104,3 +104,10 @@ def test_training_environment_is_reported(adapter_dir: Path, tmp_path: Path):
     assert "gpu=Tesla T4" in (out / "passport.md").read_text()
     bom_text = (out / "passport.cdx.json").read_text()
     assert JsonStrictValidator(SchemaVersion.V1_6).validate_str(bom_text) is None
+
+def test_report_has_evaluation_table(adapter_dir: Path, tmp_path: Path):
+    out = tmp_path / "o"
+    assert main(["scan", str(adapter_dir), "--out-dir", str(out)]) == 0
+    report = (out / "passport.md").read_text()
+    assert "## Evaluation" in report
+    assert "| accuracy | 0.912 |" in report    

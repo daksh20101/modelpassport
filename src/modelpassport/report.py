@@ -86,6 +86,16 @@ def render_markdown(m: ModelInspection, result: PolicyResult) -> str:
 
     # ---- evaluation ----
     metric_rows = [(x["type"], x["value"], x.get("dataset"), x.get("split"), x["source"]) for x in m.metrics]
+    lines.append("## Evaluation")
+    lines.append("")
+    if metric_rows:
+        lines.append("| Metric | Value | Dataset | Split | Source |")
+        lines.append("|---|---|---|---|---|")
+        for row in metric_rows:
+            lines.append("| " + " | ".join(_cell(x) for x in row) + " |")
+    else:
+        lines.append("No evaluation metrics recorded.")
+    lines.append("")
 
     # ---- policy ----
     lines.append("## Policy checks")

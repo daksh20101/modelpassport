@@ -34,6 +34,13 @@
 - Parameters: **2.23M** (2,231,680) in 193 tensors
 - Parameters by dtype: BF16: 68.99K, F32: 2.16M
 
+## Evaluation
+
+| Metric | Value | Dataset | Split | Source |
+|---|---|---|---|---|
+| accuracy | 0.9123 | PolyAI/banking77 | test | manifest |
+| macro_f1 | 0.9123 | PolyAI/banking77 | test | manifest |
+
 ## Policy checks
 
 | Result | Rule | Severity | Details |
