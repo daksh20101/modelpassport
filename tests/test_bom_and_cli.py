@@ -93,3 +93,14 @@ def test_metrics_are_not_double_counted(adapter_dir: Path):
     assert m.metrics[2]["source"] == "model card"
     metrics = _bom(adapter_dir)["metadata"]["component"]["modelCard"]["quantitativeAnalysis"]["performanceMetrics"]
     assert len(metrics) == 3
+
+def test_training_environment_is_reported(adapter_dir: Path, tmp_path: Path):
+    path = adapter_dir / "training_manifest.json"
+    manifest = json.loads(path.read_text())
+    manifest["environment"] = {"gpu": "Tesla T4", "train_minutes": 3.9}
+    path.write_text(json.dumps(manifest))
+    out = tmp_path / "o"
+    assert main(["scan", str(adapter_dir), "--out-dir", str(out)]) == 0
+    assert "gpu=Tesla T4" in (out / "passport.md").read_text()
+    bom_text = (out / "passport.cdx.json").read_text()
+    assert JsonStrictValidator(SchemaVersion.V1_6).validate_str(bom_text) is None

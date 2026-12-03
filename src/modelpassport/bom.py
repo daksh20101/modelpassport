@@ -171,6 +171,8 @@ def build_bom(inspection: ModelInspection, policy_result: PolicyResult) -> dict[
             props.append(_prop("training:method", m.manifest.method))
         if m.manifest.hyperparameters:
             props.append(_prop("training:hyperparameters", m.manifest.hyperparameters))
+        if m.manifest.environment:
+            props.append(_prop("training:environment", m.manifest.environment))    
         if m.manifest.created_by:
             props.append(_prop("training:created_by", str(m.manifest.created_by)))
         if m.manifest.created_at:

@@ -43,6 +43,7 @@ class TrainingManifest:
     datasets: list[DatasetRef] = field(default_factory=list)
     hyperparameters: dict[str, Any] = field(default_factory=dict)
     evaluation: dict[str, Any] = field(default_factory=dict)
+    environment: dict[str, Any] = field(default_factory=dict)
     created_at: str | None = None
     created_by: str | None = None
     problems: list[str] = field(default_factory=list)
@@ -110,6 +111,8 @@ def load_manifest(path: Path) -> TrainingManifest:
     manifest.hyperparameters = hyper if isinstance(hyper, dict) else {}
     evaluation = raw.get("evaluation") or {}
     manifest.evaluation = evaluation if isinstance(evaluation, dict) else {}
+    environment = raw.get("environment") or {}
+    manifest.environment = environment if isinstance(environment, dict) else {}
     manifest.created_at = raw.get("created_at")
     manifest.created_by = raw.get("created_by")
     return manifest
