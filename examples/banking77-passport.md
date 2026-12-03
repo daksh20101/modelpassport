@@ -19,6 +19,7 @@
 | Training method | lora | manifest |
 | Base model license | apache-2.0 | manifest |
 | Base model revision | 060db6499f32faf8b98477b0a26969ef7d8b9987 | manifest |
+| Training environment | gpu=Tesla T4, train_minutes=3.9, python=3.13.16 | manifest |
 | Created by | Daksh Shah | manifest |
 | Created at | 2026-12-03T19:49:51Z | manifest |
 
@@ -33,15 +34,6 @@
 - Parameters: **2.23M** (2,231,680) in 193 tensors
 - Parameters by dtype: BF16: 68.99K, F32: 2.16M
 
-## Evaluation
-
-| Metric | Value | Dataset | Split | Source |
-|---|---|---|---|---|
-| accuracy | 0.9123 | PolyAI/banking77 | test | manifest |
-| macro_f1 | 0.9123 | PolyAI/banking77 | test | manifest |
-| accuracy | 0.9123 | PolyAI/banking77 | test | model card |
-| macro_f1 | 0.9123 | PolyAI/banking77 | test | model card |
-
 ## Policy checks
 
 | Result | Rule | Severity | Details |
@@ -54,7 +46,7 @@
 | PASS | `base_model_consistent` | error | 3 sources agree on the base model |
 | PASS | `upstream_licenses_allowed` | error | base/teacher model licenses are allowed |
 | PASS | `dataset_licenses_allowed` | error | 1 dataset license(s) allowed |
-| PASS | `evaluation_present` | warning | 4 evaluation metric(s) recorded |
+| PASS | `evaluation_present` | warning | 2 evaluation metric(s) recorded |
 
 ## Files
 
@@ -63,7 +55,7 @@
 | `README.md` | docs | — | 972 B | `5c8cf550a7e61bf7…` |
 | `adapter_config.json` | config | — | 1.2 KB | `e77327e0d794b631…` |
 | `adapter_model.safetensors` | weights | safetensors | 8.4 MB | `c641fc374619e242…` |
-| `chat_template.jinja` | other | — | 2.4 KB | `44d5f08f3f72b837…` |
+| `chat_template.jinja` | tokenizer | — | 2.4 KB | `44d5f08f3f72b837…` |
 | `tokenizer.json` | tokenizer | — | 10.9 MB | `1a7aabe7a3b44651…` |
 | `tokenizer_config.json` | tokenizer | — | 697 B | `ddb9f850ca6559a9…` |
 | `training_manifest.json` | manifest | — | 1.1 KB | `efd7a4beede8c52f…` |
