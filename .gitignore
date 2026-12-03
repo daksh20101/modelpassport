@@ -17,3 +17,4 @@ runs/
 *.pth
 *.ckpt
 *.gguf
+.DS_Store
