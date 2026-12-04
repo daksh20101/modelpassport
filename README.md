@@ -65,7 +65,7 @@ trainer.train()
 trainer.evaluate(test_set, metric_key_prefix="test")
 passport.write(output_dir, evaluation_dataset="PolyAI/banking77")   # writes training_manifest.json
 ```
-Install with `pip install "modelpassport[hf]"`.
+Install with `pip install "modelpassport[hf] @ git+https://github.com/daksh20101/modelpassport"`.
 
 ## Policies
 Rules and allowed licenses live in YAML. Start from `src/modelpassport/default_policy.yaml` or `examples/policy.strict.yaml`, then pass `--policy your_policy.yaml`.
