@@ -53,6 +53,20 @@ Exit codes: `0` passed, `1` policy failed, `2` could not run.
 ## The training manifest
 Training pipelines write a small `training_manifest.json` next to the model (base model + revision + license, teacher model, datasets + licenses, hyperparameters, evaluation). modelpassport reads it automatically. See `examples/training_manifest.example.json` and `notebooks/01_finetune_banking77_lora.ipynb` for a real one.
 
+## Record evidence during training (Hugging Face)
+```python
+from modelpassport.integrations.hf import PassportCallback
+
+passport = PassportCallback("my-model", license="apache-2.0", method="lora",
+                            base_model={"id": "Qwen/Qwen2.5-0.5B", "revision": "<sha>", "license": "apache-2.0"},
+                            datasets=[{"id": "PolyAI/banking77", "license": "cc-by-4.0"}])
+trainer = Trainer(..., callbacks=[passport])
+trainer.train()
+trainer.evaluate(test_set, metric_key_prefix="test")
+passport.write(output_dir, evaluation_dataset="PolyAI/banking77")   # writes training_manifest.json
+```
+Install with `pip install "modelpassport[hf]"`.
+
 ## Policies
 Rules and allowed licenses live in YAML. Start from `src/modelpassport/default_policy.yaml` or `examples/policy.strict.yaml`, then pass `--policy your_policy.yaml`.
 
