@@ -20,6 +20,7 @@ dev = [
     "safetensors>=0.4",
     "cyclonedx-python-lib[json-validation]>=8",
 ]
+hf = ["transformers>=4.40"]
 
 [project.scripts]
 modelpassport = "modelpassport.cli:main"
