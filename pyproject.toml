@@ -20,14 +20,6 @@ dev = [
     "safetensors>=0.4",
     "cyclonedx-python-lib[json-validation]>=8",
 ]
-
-[project.optional-dependencies]
-dev = [
-    "pytest>=8",
-    "numpy>=1.26",
-    "safetensors>=0.4",
-    "cyclonedx-python-lib[json-validation]>=8",
-]
 hf = ["transformers>=4.40"]
 
 [project.scripts]
