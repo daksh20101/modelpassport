@@ -21,3 +21,4 @@ runs/
 banking77-qwen2.5-0.5b-lora/
 *.zip
 demo-*/
+banking77-distill/
